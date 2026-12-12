@@ -201,7 +201,7 @@ const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 0);
   .pager__a:hover .pager__t { color: var(--bone); }
 
   @media (max-width: 640px) {
-    .article { padding: var(--s5) var(--s4); }
+    .article { padding: var(--s5) 0; border: 0; background: none; }
     .body { font-size: 1.0625rem; }
     .specs { gap: var(--s5); }
     .specs__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s5); width: 100%; }
@@ -224,98 +224,9 @@ const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 0);
     document.querySelectorAll(".body > .listing, .body > .figure, .body > .diagram, .body > h2, .files, .pager__a").forEach((el) => { el.classList.add("will-rise"); io.observe(el); });
   }
 
-  // mermaid diagrams: lazy-load only on pages that have them, matching active theme
-  const diagrams = [...document.querySelectorAll<HTMLElement>("[data-mermaid]")];
-  if (diagrams.length) {
-    import("mermaid").then(async ({ default: mermaid }) => {
-      await Promise.race([document.fonts.ready, new Promise((r) => setTimeout(r, 800))]);
-      let renderSeq = 0;
-      let lastThemeKey = "";
-      const themeKey = () => `${document.documentElement.dataset.theme ?? "night"}|${document.documentElement.classList.contains("blood")}`;
-      // Mermaid's pure-SVG text splitter (nonMarkdownToLines) drops bare `<` / `>`;
-      // swap comparison/arrow ASCII sequences inside quoted labels to typographic equivalents.
-      const safeSvgText = (code: string) =>
-        code.replace(/"([^"\n]*)"/g, (_, s: string) =>
-          `"${s.replace(/->/g, "→").replace(/<-/g, "←").replace(/>=/g, "≥").replace(/<=/g, "≤")}"`,
-        );
-      const renderAll = async () => {
-        const key = themeKey();
-        if (key === lastThemeKey) return;
-        lastThemeKey = key;
-        const cs = getComputedStyle(document.documentElement);
-        const v = (name: string) => cs.getPropertyValue(name).trim();
-        const isDark = document.documentElement.dataset.theme !== "dawn";
-        mermaid.initialize({
-          startOnLoad: false,
-          securityLevel: "strict",
-          theme: "base",
-          look: "classic",
-          htmlLabels: false,
-          flowchart: {
-            useMaxWidth: true,
-            htmlLabels: false,
-            wrappingWidth: 430,
-            curve: "basis",
-            nodeSpacing: 32,
-            rankSpacing: 46,
-            padding: 15,
-          },
-          themeVariables: {
-            darkMode: isDark,
-            background: v("--bg-1"),
-            fontFamily: v("--sans"),
-            fontSize: "14px",
-            primaryColor: v("--bg-2"),
-            primaryTextColor: v("--fg"),
-            primaryBorderColor: v("--rule-2"),
-            lineColor: v("--blue"),
-            arrowheadColor: v("--blue"),
-            secondaryColor: v("--bg-3"),
-            secondaryTextColor: v("--fg"),
-            secondaryBorderColor: v("--rule-2"),
-            tertiaryColor: v("--bg"),
-            edgeLabelBackground: v("--bg-1"),
-            clusterBkg: v("--bg"),
-            clusterBorder: v("--rule"),
-            nodeBorder: v("--rule-2"),
-            mainBkg: v("--bg-2"),
-            textColor: v("--fg"),
-          },
-        });
-        for (const el of diagrams) {
-          const src = el.querySelector(".diagram__src code")?.textContent?.trim() ?? "";
-          const view = el.querySelector<HTMLElement>(".diagram__view");
-          if (!src || !view) continue;
-          try {
-            const { svg } = await mermaid.render(`mmd-${++renderSeq}`, safeSvgText(src));
-            view.innerHTML = svg;
-            const svgEl = view.querySelector<SVGSVGElement>("svg");
-            if (svgEl) {
-              const vb = svgEl.viewBox.baseVal;
-              if (vb && vb.width > 0 && vb.height > 0) {
-                svgEl.style.aspectRatio = `${vb.width} / ${vb.height}`;
-              }
-              svgEl.querySelectorAll<SVGRectElement>(".node rect").forEach((r) => {
-                r.setAttribute("rx", "6");
-                r.setAttribute("ry", "6");
-              });
-            }
-            el.dataset.ready = "";
-            if (el.scrollWidth > el.clientWidth) {
-              el.scrollLeft = (el.scrollWidth - el.clientWidth) / 2;
-            }
-          } catch (err) {
-            console.error("mermaid render failed", err);
-          }
-        }
-      };
-      renderAll();
-      new MutationObserver(() => renderAll()).observe(document.documentElement, {
-        attributes: true,
-        attributeFilter: ["data-theme", "class"],
-      });
-    });
-  }
+  // mermaid diagrams: drawn lazily, in the active theme (see lib/diagrams.ts)
+  import { initDiagrams } from "../lib/diagrams";
+  initDiagrams();
 
   // reading progress moon
   import { decorPath } from "../lib/moon";

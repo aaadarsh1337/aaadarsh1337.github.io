@@ -19,6 +19,9 @@ const items = [
   ...writeups.map((w) => ({ t: w.title, u: w.url, k: "writeup", h: `${w.platform} ${w.difficulty ?? ""} ${w.tags.join(" ")}` })),
   ...posts.map((p) => ({ t: p.title, u: p.url, k: "post", h: `${p.categoryLabel} ${p.tags.join(" ")}` })),
   ...site.links.map((l) => ({ t: l.label, u: l.url, k: "profile", h: l.detail })),
+  // commands: u starts with "cmd:" and runs instead of navigating
+  { t: "Hide the cat", u: "cmd:cat-off", k: "command", h: "kuro neko pet remove disable off no cat" },
+  { t: "Bring back the cat", u: "cmd:cat-on", k: "command", h: "kuro neko pet show enable on cat" },
 ];
 ---
 <dialog class="pal" aria-label="Search and jump">
@@ -60,6 +63,7 @@ const items = [
 
 <script>
   import { LOVE_NOTE, isLove } from "../lib/love";
+  import { setCat } from "../lib/cat";
   import { fulltext, excerptNodes } from "../lib/fulltext";
   type Item = { t: string; u: string; k: string; h?: string; x?: string };
   const dialog = document.querySelector<HTMLDialogElement>("dialog.pal")!;
@@ -133,6 +137,7 @@ const items = [
   }
   function go(it: Item) {
     dialog.close();
+    if (it.u.startsWith("cmd:")) { setCat(it.u === "cmd:cat-on"); return; }
     if (/^https?:/.test(it.u)) window.open(it.u, "_blank", "noopener"); else location.href = it.u;
   }
   function open() {
