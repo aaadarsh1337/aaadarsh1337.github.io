@@ -7,6 +7,10 @@
    Article.astro sets `.body { max-width: none }` so all prose and blocks span the
    full width of the article card end to end. */
 .article .body > :is(p, li) { hanging-punctuation: first; }
+.prose h2 { margin-top: 2.5rem; padding-top: 1.6rem; border-top: 1px solid var(--rule); }
+.prose h2:first-child, .prose hr + h2 { margin-top: 0; padding-top: 0; border-top: 0; }
+.prose hr + h2 { margin-top: 1.75rem; }
+.prose h3 { margin-top: 1.85rem; }
 .prose h4, .prose h5, .prose h6 { scroll-margin-top: var(--s6); }
 .prose h5 { font: 600 var(--t-small)/1.4 var(--sans); color: var(--fg-2); margin-top: 1.6em; }
 .prose h6 { font: 600 var(--t-meta)/1.4 var(--sans); color: var(--muted); margin-top: 1.6em; }
@@ -32,6 +36,9 @@
 .prose .callout > * + * { margin-top: .6em; }
 .prose .callout__title { font: 600 var(--t-meta)/1.2 var(--sans); letter-spacing: .08em; text-transform: uppercase; color: var(--c); }
 .prose blockquote.callout > p:first-child > strong:first-child { color: var(--c); }
+.prose > blockquote { margin-block: 1.65em; }
+.prose > blockquote:first-child { margin-top: 0; }
+.prose blockquote > * + * { margin-top: .6em; }
 .prose blockquote > blockquote { margin-top: .8em; }
 
 /* --- task lists:  - [x] done ---------------------------------------------------- */
@@ -138,9 +145,11 @@
    ========================================================================== */
 @media (max-width: 640px) {
   /* headings: smaller, so they wrap in fewer lines */
-  .prose h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2.2em; text-wrap: balance; }
+  .prose h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2rem; padding-top: 1.25rem; text-wrap: balance; }
+  .prose h2:first-child, .prose hr + h2 { margin-top: 0; padding-top: 0; }
+  .prose hr + h2 { margin-top: 1.35rem; }
   .prose h2::before { width: .5em; height: .5em; }
-  .prose h3 { font-size: 1.125rem; }
+  .prose h3 { font-size: 1.125rem; margin-top: 1.6rem; }
 
   /* inline code: quiet, same height as the sentence around it */
   .prose :not(pre) > code { font-size: .85em; line-height: inherit; padding: .05em .3em; border: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }
@@ -150,6 +159,9 @@
   .listing .code { --px: var(--s4); padding-block: var(--s3); font-size: .8125rem; }
 
   .figure figcaption { font-size: .8125rem; }
+  .prose > blockquote { margin-block: 1.45em; }
+  .prose > blockquote:first-child { margin-top: 0; }
+  .prose blockquote:not(.callout, .flag) { padding-left: 1em; }
   .prose .callout { padding: .75em .9em; }
   .prose details { padding: 0 .9em; }
 

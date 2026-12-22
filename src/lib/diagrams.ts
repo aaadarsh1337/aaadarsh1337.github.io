@@ -130,7 +130,6 @@ async function draw(mermaid: Mermaid, fig: HTMLElement) {
     if (el) {
       const vb = el.viewBox.baseVal;
       if (vb && vb.width > 0 && vb.height > 0) el.style.aspectRatio = `${vb.width} / ${vb.height}`;
-      el.style.maxWidth = "100%";
       el.querySelectorAll<SVGRectElement>(".node rect").forEach((r) => { r.setAttribute("rx", "6"); r.setAttribute("ry", "6"); });
     }
     fig.removeAttribute("data-error");
