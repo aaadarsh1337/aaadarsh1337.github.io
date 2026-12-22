@@ -4,9 +4,8 @@
    ========================================================================== */
 
 /* --- line length -------------------------------------------------------------
-   Article.astro sets `.body { max-width: none }` so listings, tables and figures
-   can use the whole card. Text itself stays in the reading measure (~68ch). */
-.article .body > :is(p, ul, ol, blockquote, h2, h3, h4, h5, h6, details, .callout) { max-width: var(--measure); }
+   Article.astro sets `.body { max-width: none }` so all prose and blocks span the
+   full width of the article card end to end. */
 .article .body > :is(p, li) { hanging-punctuation: first; }
 .prose h4, .prose h5, .prose h6 { scroll-margin-top: var(--s6); }
 .prose h5 { font: 600 var(--t-small)/1.4 var(--sans); color: var(--fg-2); margin-top: 1.6em; }

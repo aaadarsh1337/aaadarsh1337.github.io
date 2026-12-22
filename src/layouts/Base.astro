@@ -116,6 +116,7 @@ const csp = [
     </p>
     <nav aria-label="Elsewhere">
       <a href={`https://github.com/${site.github.user}`} rel="external">GitHub</a>
+      <a href={site.links.find((l) => l.label === "LinkedIn")?.url} rel="external">LinkedIn</a>
       <a href={site.links.find((l) => l.label === "TryHackMe")?.url} rel="external">TryHackMe</a>
       <a href={site.links.find((l) => l.label === "CTFtime")?.url} rel="external">CTFtime</a>
     </nav>

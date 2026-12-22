@@ -149,7 +149,7 @@ const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 0);
     font-size: min(clamp(3rem, 1.6rem + 5vw, 6rem), calc(100cqi / (var(--title-chars) * 0.61)));
     overflow-wrap: normal;
   }
-  .head__stand { margin-top: var(--s5); max-width: 38rem; font-size: var(--t-lede); line-height: 1.45; color: var(--fg); }
+  .head__stand { margin-top: var(--s5); font-size: var(--t-lede); line-height: 1.45; color: var(--fg); }
   .specs { margin: var(--s6) 0 0; display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s5); padding: var(--s5) 0; border-block: 1px solid var(--rule); }
   /* every fact has a divider on its left; the one starting each row sits past the clip edge, so a
      wrapped row never opens with a stray line */

@@ -109,6 +109,7 @@ export const site = {
 
   links: [
     { label: "GitHub", detail: "@aaadarsh1337", url: "https://github.com/aaadarsh1337" },
+    { label: "LinkedIn", detail: "in/aaadarsh1337", url: "https://www.linkedin.com/in/aaadarsh1337" },
     { label: "TryHackMe", detail: "aaadarsh1337", url: "https://tryhackme.com/p/aaadarsh1337" },
     { label: "PicoCTF", detail: "jackthereaper1337", url: "https://learn.cylabacademy.org/users/jackthereaper1337" },
     { label: "pwn.college", detail: "hacker/192643", url: "https://pwn.college/hacker/192643" },
