@@ -312,10 +312,6 @@ h2.label > a { margin-left: auto; font-family: var(--sans); }
 }
 .diagram__view foreignObject { overflow: visible; }
 .diagram__view p { text-wrap: initial; }
-@media (max-width: 640px) {
-  .diagram { padding: var(--s3); }
-  .diagram__view svg { min-width: 620px; max-width: none; }
-}
 .diagram__src { margin: 0; overflow-x: auto; font: 400 .85rem/1.6 var(--mono); color: var(--fg-2); }
 .diagram[data-ready] .diagram__src { display: none; }
 
