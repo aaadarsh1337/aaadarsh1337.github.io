@@ -103,6 +103,17 @@ const profiles = site.links.filter((l) => ["TryHackMe", "CTFtime", "pwn.college"
         </li>
       ))}
     </ul>
+    <ul class="records">
+      {site.platformRecords.map((r) => (
+        <li>
+          <a href={r.url}>
+            <span class="pr__name">{r.name}</span>
+            <span class="pr__stat">{r.detail}</span>
+            <span class="cue cue--corner" aria-hidden="true">→</span>
+          </a>
+        </li>
+      ))}
+    </ul>
   </section>
 </Base>
 
@@ -176,8 +187,9 @@ const profiles = site.links.filter((l) => ["TryHackMe", "CTFtime", "pwn.college"
 
   /* ---------- profiles ---------- */
   .profiles { list-style: none; margin-top: var(--s5); display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
-  .profiles a { position: relative; display: grid; gap: var(--s1); height: 100%; padding: var(--s5); border-radius: 8px; background: var(--bg-1); transition: background-color .2s; }
-  .profiles a:hover { background: var(--bg-2); }
+  .records { list-style: none; margin-top: var(--s3); display: grid; gap: var(--s3); }
+  .profiles a, .records a { position: relative; display: grid; gap: var(--s1); height: 100%; padding: var(--s5); border-radius: 8px; background: var(--bg-1); transition: background-color .2s; }
+  .profiles a:hover, .records a:hover { background: var(--bg-2); }
   .pr__name { font-size: var(--t-body); color: var(--bone); }
   .pr__stat { font-size: var(--t-small); line-height: 1.45; color: var(--fg-2); }
 

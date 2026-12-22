@@ -32,6 +32,7 @@ ${p.bio.map((b) => b).join("\n\n")}
 - Team: ${p.team} (${p.teamRole}); CTFtime ${p.ctftimeTeam}
 - Previously: former ${p.formerTeam.role} of ${p.formerTeam.name} (${p.formerTeam.period}). ${p.formerTeam.name} is now ${p.team}: the same CTFtime team, with ${p.formerTeam.name} as an alias.
 - TryHackMe: ${site.stats.map((s) => `${s.value} ${s.label.replace(/^TryHackMe |^THM /, "")}`).join(", ")}
+${site.platformRecords.map((r) => `- ${r.name}: ${r.detail} (${abs(r.url)})`).join("\n")}
 - Profiles: ${site.links.map((l) => `${l.label} ${l.url}`).join("; ")}
 - Contact: ${site.contact.email}
 - Résumé: ${abs(p.resume)}
@@ -46,7 +47,7 @@ ${p.bio.map((b) => b).join("\n\n")}
 
 ## CTF results
 
-All results so far were earned with ${p.formerTeam.name} (${p.formerTeam.period}), the team now playing as ${p.team}.
+Results from ${p.formerTeam.period} were earned with ${p.formerTeam.name}, the team now playing as ${p.team}; newer results are with ${p.team}.
 
 ${awards().map((a, i) => `- ${a}. Proof: ${site.achievements[i].url}`).join("\n")}
 

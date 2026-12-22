@@ -11,7 +11,7 @@ export const site = {
   url: "https://aaadarsh1337.github.io",
   // The last day every page changed together (titles, layout, structured data). The
   // sitemap never reports an older date than this, so search engines re-crawl after it.
-  siteUpdated: "2026-11-04",
+  siteUpdated: "2026-12-22",
   github: {
     user: "aaadarsh1337",
     // Repos never shown in the repository list (the flagship has its own page).
@@ -66,6 +66,9 @@ export const site = {
     { value: "Top 2%", label: "TryHackMe global" },
     { value: "100+", label: "THM rooms done" },
   ],
+  platformRecords: [
+    { name: "ReRange", detail: "#1 on leaderboard, all challenges solved", url: "/writeups/?platform=ReRange" },
+  ],
 
   skills: [
     { category: "Offensive Security", items: ["Reverse Engineering", "Binary Exploitation", "OSINT", "Web Exploitation", "Network Security"] },
@@ -74,8 +77,11 @@ export const site = {
     { category: "Currently Learning", items: ["VM Reversing", "Embedded Security", "Malware Analysis", "Firmware Analysis"] },
   ],
 
-  // Team placements, in the order played. `url` = proof.
+  // Team placements, newest first. `url` = proof.
   achievements: [
+    { title: "BackdoorCTF 2026", team: "H3ap", detail: "H3ap - #89 Overall", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/tree/main/BackdoorCTF" },
+    { title: "niteCTF 2026", team: "H3ap", detail: "H3ap - #6 Human Division; #152 Overall", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/tree/main/niteCTF" },
+    { title: "L3m0n CTF 2026 - Qualifiers", team: "H3ap", detail: "H3ap - #49 Overall", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/tree/main/L3m0n-quals" },
     { title: "cruXipher 2026", team: "404squad", detail: "404squad - #3 Overall", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/blob/main/cruXipher.webp" },   // scoreboard; the event gave no certificate
     { title: "Sudocrypt v16.0", team: "404squad", detail: "404squad - #17 Overall", date: "2026", url: "https://ctftime.org/event/3443", proof: "CTFtime results" },   // no certificate or screenshot
     { title: "Lun4R CTF 2026 - Finals", team: "404squad", detail: "404squad - #9 Overall", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/tree/main/Lun4R-finals" },
@@ -87,6 +93,9 @@ export const site = {
   ],
 
   certificates: [
+    { name: "BackdoorCTF", issuer: "InfoSecIITR", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/blob/main/BackdoorCTF/backdoorctf-2026-ranked.pdf" },
+    { name: "niteCTF", issuer: "Cryptonite", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/blob/main/niteCTF/niteCTF-certificate-H3ap.png" },
+    { name: "L3m0n CTF - Qualifiers", issuer: "Amrita Vishwa Vidyapeetham", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/blob/main/L3m0n-quals/L3m0n-CTF-2026-L3M0N26-PAR-DHBCC.pdf" },
     { name: "PwnSec CTF", issuer: "PwnSec", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/blob/main/PwnSec/006_404squad.pdf" },
     { name: "Lun4R CTF - Finals", issuer: "ROOT RIET", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/blob/main/Lun4R-finals/Adarsh%20Pillai%20(404squad).pdf" },
     { name: "Lun4R CTF - Qualifiers", issuer: "ROOT RIET", date: "2026", url: "https://github.com/aaadarsh1337/cybersecurity-achievements/blob/main/Lun4R-quals/LUN4R_CTF_2026_Certificate_Adarsh_Pillai.jpg" },

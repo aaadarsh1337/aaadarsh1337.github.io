@@ -112,7 +112,7 @@ import { bioHtml } from "../../lib/bio";
 
 <section class="b-sec" aria-labelledby="res-h">
   <h2 id="res-h" class="b-h">CTF results, 2026</h2>
-  <p class="res__note">With {p.formerTeam.name}, the team that now plays as <a class="link" href={`${p.group.page}#h3ap`}>{p.team}</a>.</p>
+  <p class="res__note">With <a class="link" href={`${p.group.page}#h3ap`}>{p.team}</a> and its earlier name {p.formerTeam.name}.</p>
   <ol class="res">
     {d.ranked.slice(0, 6).map((r) => (   /* the best six fill the grid; all of them are on /achievements/ */
       <li><a href={r.url} rel="external"><span class="res__n">#{r.rank}</span><span class="res__t">{r.title}</span><span class="res__d">{rest(r.detail)}, with {r.team}</span><span class="cue cue--corner" aria-hidden="true">↗</span></a></li>
