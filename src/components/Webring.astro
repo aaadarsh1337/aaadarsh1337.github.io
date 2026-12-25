@@ -1,0 +1,288 @@
+---
+// The H3ap Webring, self-hosted to match the site's palette, type and CSP:
+// badges are served from /webring/, no third-party script or image is loaded.
+// Three styles: "ribbon" (default footer marquee), "plaque" (static card) and
+// "terminal" (compact monospace rail with classic 1x badges).
+interface Props {
+  variant?: "ribbon" | "plaque" | "terminal";
+}
+const { variant = "ribbon" } = Astro.props;
+
+const RING = "https://webring.h3ap0verflow.xyz";
+const SELF = "aaadarsh1337.xyz";
+const prev = `${RING}/go.html?from=${SELF}&to=prev`;
+const next = `${RING}/go.html?from=${SELF}&to=next`;
+
+// Same order as the ring's members.js. Last site links back to the first.
+const members = [
+  { name: "aaadarsh1337", domain: "aaadarsh1337.xyz", badge: "/webring/aadarsh.png" },
+  { name: "lightningf4st", domain: "lightningf4st.xyz", badge: "/webring/lightningf4st.png" },
+  { name: "nomnomm", domain: "harshitc.me", badge: "/webring/nomnomm.png" },
+  { name: "r1sh1", domain: "r1sh1.xyz", badge: "/webring/rishi.png" },
+  { name: "Kuro", domain: "shadowkuro69.xyz", badge: "/webring/kuro.png" },
+  { name: "Pgx", domain: "pgxlab.xyz", badge: "/webring/pgx.png" },
+  { name: "HexDump0", domain: "hexdump0.pw", badge: "/webring/hexdump.png" },
+];
+const isSelf = (domain: string) => domain === SELF;
+---
+
+{variant === "ribbon" && (
+  <section class="ring ring--ribbon" aria-label="The H3ap Webring">
+    <div class="ring__bar">
+      <div class="ring__id">
+        <span class="ring__mark" aria-hidden="true">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+            <ellipse cx="12" cy="12" rx="9.2" ry="4.1" transform="rotate(-27 12 12)" />
+            <circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none" />
+            <circle cx="19.1" cy="7.5" r="1" fill="currentColor" stroke="none" />
+          </svg>
+        </span>
+        <div class="ring__text">
+          <p class="ring__title">The H3ap Webring</p>
+          <p class="ring__sub">Cool people &amp; cool stuff</p>
+        </div>
+      </div>
+      <nav class="ring__nav" aria-label="H3ap Webring">
+        <a href={prev} rel="external">&larr; Prev</a>
+        <a class="ring__home" href={`${RING}/`} rel="external">Index</a>
+        <a href={next} rel="external">Next &rarr;</a>
+      </nav>
+    </div>
+    <div class="ring__window">
+      <div class="ring__track">
+        {[0, 1, 2, 3, 4].map((copy) => (
+          <ul class="ring__set" aria-hidden={copy > 0 ? "true" : undefined}>
+            {members.map((m) => (
+              <li class:list={["ring__item", { "ring__item--self": isSelf(m.domain) }]}>
+                <a
+                  class="ring__badge"
+                  href={`https://${m.domain}/`}
+                  rel="external"
+                  title={isSelf(m.domain) ? `${m.name} · this site` : m.name}
+                  tabIndex={copy > 0 ? -1 : undefined}
+                >
+                  <img
+                    src={m.badge}
+                    alt={copy > 0 ? "" : m.name}
+                    width="88"
+                    height="31"
+                    loading="lazy"
+                    decoding="async"
+                  />
+                </a>
+              </li>
+            ))}
+          </ul>
+        ))}
+      </div>
+    </div>
+  </section>
+)}
+
+{variant === "plaque" && (
+  <section class="ring ring--plaque" aria-label="The H3ap Webring">
+    <div class="ring__head">
+      <span class="ring__mark" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round">
+          <ellipse cx="12" cy="12" rx="9.2" ry="4.1" transform="rotate(-27 12 12)" />
+          <circle cx="12" cy="12" r="2.3" fill="currentColor" stroke="none" />
+          <circle cx="19.1" cy="7.5" r="1" fill="currentColor" stroke="none" />
+        </svg>
+      </span>
+      <p class="ring__title">The H3ap Webring</p>
+      <p class="ring__sub">Cool people &amp; cool stuff</p>
+    </div>
+    <ul class="ring__wall">
+      {members.map((m) => (
+        <li class:list={["ring__item", { "ring__item--self": isSelf(m.domain) }]}>
+          <a class="ring__badge" href={`https://${m.domain}/`} rel="external" title={isSelf(m.domain) ? `${m.name} · this site` : m.name}>
+            <img src={m.badge} alt={m.name} width="88" height="31" loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+    <nav class="ring__nav ring__nav--center" aria-label="H3ap Webring">
+      <a href={prev} rel="external">&larr; Prev</a>
+      <a class="ring__home" href={`${RING}/`} rel="external">Index</a>
+      <a href={next} rel="external">Next &rarr;</a>
+    </nav>
+  </section>
+)}
+
+{variant === "terminal" && (
+  <section class="ring ring--terminal" aria-label="The H3ap Webring">
+    <div class="ring__bar">
+      <div class="ring__text">
+        <p class="ring__title"><span class="ring__prompt" aria-hidden="true">$ </span>h3ap-webring</p>
+        <p class="ring__sub">Cool people &amp; cool stuff</p>
+      </div>
+      <nav class="ring__nav" aria-label="H3ap Webring">
+        <a href={prev} rel="external">&larr; prev</a>
+        <a class="ring__home" href={`${RING}/`} rel="external">index</a>
+        <a href={next} rel="external">next &rarr;</a>
+      </nav>
+    </div>
+    <ul class="ring__rail">
+      {members.map((m) => (
+        <li class:list={["ring__item", { "ring__item--self": isSelf(m.domain) }]}>
+          <a class="ring__badge" href={`https://${m.domain}/`} rel="external" title={isSelf(m.domain) ? `${m.name} · this site` : m.name}>
+            <img src={m.badge} alt={m.name} width="88" height="31" loading="lazy" decoding="async" />
+          </a>
+        </li>
+      ))}
+    </ul>
+  </section>
+)}
+
+<style>
+  .ring {
+    --ring-badge: 176px;
+    --ring-duration: 38s;
+    position: relative;
+    display: block;
+    width: 100%;
+    min-width: 0;
+    color: var(--fg-2);
+    font-family: var(--sans);
+    text-align: left;
+  }
+  .ring *,
+  .ring *::before,
+  .ring *::after { box-sizing: border-box; }
+  .ring a { color: inherit; text-decoration: none; }
+
+  /* shared bits */
+  .ring__bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .7rem 1.5rem; }
+  .ring__id { display: flex; align-items: center; gap: .8rem; min-width: 0; }
+  .ring__mark {
+    display: grid; place-items: center; flex: none; width: 2.1rem; height: 2.1rem;
+    border: 1px solid var(--rule-2); border-radius: 50%;
+    background: var(--bg-2); color: var(--blue);
+  }
+  .ring__mark svg { width: 1.25rem; height: 1.25rem; }
+  .ring__text { min-width: 0; }
+  .ring__title { margin: 0; font: 500 1.0625rem/1.2 var(--display); color: var(--bone); letter-spacing: .005em; }
+  .ring__sub { margin: .12rem 0 0; font: 400 .8125rem/1.4 var(--sans); color: var(--muted); }
+
+  .ring__nav { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
+  .ring__nav--center { justify-content: center; margin-top: 1.25rem; }
+  .ring__nav a {
+    display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+    min-height: 2.15rem; padding: .35rem .8rem;
+    border: 1px solid var(--rule-2); border-radius: 999px;
+    color: var(--fg-2); font: 500 .75rem/1 var(--sans); letter-spacing: .01em; white-space: nowrap;
+    transition: color .2s var(--ease), border-color .2s var(--ease), background .2s var(--ease);
+  }
+  .ring__nav a:hover { color: var(--bone); border-color: color-mix(in srgb, var(--blue) 55%, var(--rule-2)); background: var(--dusk-wash); }
+  .ring__nav:not(.ring__nav--terminal) .ring__home { color: var(--fg); }
+
+  .ring__item { list-style: none; margin: 0; padding: 0; }
+  .ring__badge { display: block; flex: none; line-height: 0; border-radius: 3px; }
+  .ring__badge img {
+    display: block; width: var(--ring-badge); max-width: none; height: auto; aspect-ratio: 88 / 31;
+    image-rendering: pixelated; border-radius: 2px;
+    outline: 1px solid var(--rule-2); outline-offset: 2px;
+    transition: translate .25s var(--ease), outline-color .25s var(--ease), filter .25s var(--ease);
+  }
+  .ring__badge:hover img,
+  .ring__badge:focus-visible img { translate: 0 -2px; outline-color: color-mix(in srgb, var(--blue) 65%, var(--rule-2)); filter: brightness(1.08); }
+  .ring__item--self .ring__badge img { outline-color: color-mix(in srgb, var(--lily) 72%, var(--rule-2)); }
+  .ring__item--self .ring__badge:hover img,
+  .ring__item--self .ring__badge:focus-visible img { outline-color: var(--lily); }
+
+  /* 01 — ribbon: the footer default */
+  .ring--ribbon .ring__bar { margin-bottom: 1rem; }
+  .ring--ribbon .ring__window {
+    position: relative; overflow: hidden; min-width: 0; max-width: 100%;
+    padding: 4px 1.25rem;
+    -webkit-mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+    mask-image: linear-gradient(90deg, transparent, #000 1.25rem, #000 calc(100% - 1.25rem), transparent);
+  }
+  .ring--ribbon .ring__track { display: flex; width: max-content; animation: ring-marquee var(--ring-duration) linear infinite; will-change: transform; }
+  .ring--ribbon .ring__set { display: flex; flex: none; align-items: center; gap: .85rem; margin: 0; padding: 0 .85rem 0 0; list-style: none; }
+  .ring--ribbon .ring__window:hover .ring__track,
+  .ring--ribbon .ring__window:focus-within .ring__track,
+  .ring--ribbon .ring__track:active { animation-play-state: paused; }
+  /* five copies: one copy's travel leaves four copies (≈5300px) to fill any screen, so no gap can appear */
+  @keyframes ring-marquee {
+    from { transform: translate3d(0, 0, 0); }
+    to { transform: translate3d(-20%, 0, 0); }
+  }
+
+  /* 02 — plaque: framed, static, all badges visible */
+  .ring--plaque {
+    max-width: 44rem; margin-inline: auto; padding: clamp(1.15rem, 3vw, 1.9rem);
+    border: 1px solid var(--rule); border-radius: var(--radius);
+    background: radial-gradient(120% 140% at 50% 0%, color-mix(in srgb, var(--blue) 8%, var(--bg-1)), var(--bg-1) 58%);
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / .025);
+    text-align: center;
+  }
+  .ring--plaque .ring__head { display: flex; flex-direction: column; align-items: center; gap: .5rem; margin-bottom: 1.3rem; }
+  .ring--plaque .ring__mark { width: 2.4rem; height: 2.4rem; background: transparent; }
+  .ring--plaque .ring__title { font-size: clamp(1.25rem, 1.1rem + .6vw, 1.5rem); }
+  .ring--plaque .ring__sub { font-size: .875rem; }
+  .ring--plaque .ring__wall { display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .8rem; margin: 0; padding: .2rem 0; list-style: none; }
+
+  /* 03 — terminal: compact mono rail, classic 88x31 badges at 1x */
+  .ring--terminal {
+    --ring-badge: 88px;
+    max-width: 58rem; margin-inline: auto; padding: .85rem 1rem 1rem;
+    border: 1px solid var(--rule-2); border-radius: 4px;
+    background: var(--bg); font-family: var(--mono);
+  }
+  .ring--terminal .ring__bar { align-items: baseline; gap: .5rem 1rem; margin-bottom: .75rem; }
+  .ring--terminal .ring__title { font: 500 .8125rem/1.35 var(--mono); color: var(--blue); letter-spacing: .02em; }
+  .ring--terminal .ring__prompt { color: var(--faint); }
+  .ring--terminal .ring__sub { margin-top: .1rem; font: 400 .72rem/1.4 var(--mono); color: var(--muted); }
+  .ring--terminal .ring__nav { gap: .15rem .35rem; }
+  .ring--terminal .ring__nav a {
+    min-height: 0; padding: .2rem .25rem; border: 0; border-radius: 2px;
+    font: 400 .75rem/1.4 var(--mono); letter-spacing: 0; color: var(--fg-2);
+  }
+  .ring--terminal .ring__nav a::before { content: "["; color: var(--faint); }
+  .ring--terminal .ring__nav a::after { content: "]"; color: var(--faint); }
+  .ring--terminal .ring__nav a:hover { color: var(--bone); background: var(--dusk-wash); }
+  .ring--terminal .ring__nav .ring__home { color: var(--fg); }
+  .ring--terminal .ring__rail {
+    display: flex; flex-wrap: wrap; justify-content: center; align-items: center; gap: .5rem;
+    margin: 0; padding: .8rem .35rem .25rem; list-style: none; border-top: 1px dashed var(--rule);
+  }
+  .ring--terminal .ring__badge img { outline-offset: 1px; }
+  .ring--terminal .ring__badge:hover img,
+  .ring--terminal .ring__badge:focus-visible img { translate: 0 -1px; }
+
+  /* small screens */
+  @media (max-width: 600px) {
+    .ring--plaque { --ring-badge: 132px; }
+    .ring--plaque .ring__wall { gap: .65rem; }
+  }
+  @media (max-width: 520px) {
+    .ring__mark { width: 1.9rem; height: 1.9rem; }
+    .ring__title { font-size: 1rem; }
+    .ring--ribbon .ring__bar { align-items: flex-start; }
+    .ring--ribbon .ring__nav { display: grid; grid-template-columns: repeat(3, 1fr); width: 100%; }
+    .ring--ribbon .ring__nav a { padding-inline: .5rem; }
+    .ring--ribbon .ring__window {
+      padding-inline: .6rem;
+      -webkit-mask-image: linear-gradient(90deg, transparent, #000 .6rem, #000 calc(100% - .6rem), transparent);
+      mask-image: linear-gradient(90deg, transparent, #000 .6rem, #000 calc(100% - .6rem), transparent);
+    }
+    .ring--terminal .ring__rail { justify-content: flex-start; }
+  }
+  @media (max-width: 340px) {
+    .ring--plaque { --ring-badge: 88px; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .ring--ribbon .ring__window {
+      overflow-x: auto; padding-bottom: .5rem;
+      -webkit-mask-image: none; mask-image: none;
+      scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent;
+    }
+    .ring--ribbon .ring__track { animation: none; }
+    .ring--ribbon .ring__set[aria-hidden="true"] { display: none; }
+    .ring__badge img { transition: none; }
+    .ring__badge:hover img,
+    .ring__badge:focus-visible img { translate: none; }
+  }
+</style>

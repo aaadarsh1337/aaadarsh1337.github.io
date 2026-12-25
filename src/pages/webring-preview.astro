@@ -1,0 +1,74 @@
+---
+import Base from "../layouts/Base.astro";
+import PageHead from "../components/PageHead.astro";
+import Webring from "../components/Webring.astro";
+
+const styles = [
+  {
+    variant: "ribbon" as const,
+    n: "01",
+    title: "Ribbon",
+    note: "Default in the footer. The ring's name and pill links above a continuous 2× badge strip; pauses on hover and focus, and becomes a plain horizontal scroll with reduced motion.",
+  },
+  {
+    variant: "plaque" as const,
+    n: "02",
+    title: "Plaque",
+    note: "A framed, moonlit card. Every badge is visible at once and nothing moves, so it works well higher up a page or as a standalone section.",
+  },
+  {
+    variant: "terminal" as const,
+    n: "03",
+    title: "Terminal",
+    note: "A compact monospace rail with the badges at their classic 88×31 size. Closest to the original webring snippet, in the site's own palette.",
+  },
+];
+---
+
+<Base title="Webring styles" description={false} noindex>
+  <PageHead
+    crumbs={[{ label: "webring" }]}
+    title="Webring"
+    lede="Three ways to wear the H3ap ring, built from local badges and the site's own tokens. The footer uses Ribbon. Resize the window, or switch night, dawn and the blood moon, to check each one."
+  />
+
+  <div class="wr">
+    {styles.map((s) => (
+      <section class="wr__item" aria-labelledby={`wr-${s.variant}`}>
+        <header class="wr__head">
+          <p class="wr__n">{s.n}</p>
+          <div>
+            <h2 class="label" id={`wr-${s.variant}`}>{s.title}</h2>
+            <p class="wr__note">{s.note}</p>
+          </div>
+        </header>
+        <div class:list={["wr__stage", `wr__stage--${s.variant}`]}>
+          <Webring variant={s.variant} />
+        </div>
+      </section>
+    ))}
+    <p class="wr__foot">
+      All three use the same member list and <code>/webring/</code> badges, so switching the footer is a one-word change:
+      <code>variant="ribbon"</code>, <code>"plaque"</code> or <code>"terminal"</code>.
+    </p>
+  </div>
+</Base>
+
+<style>
+  .wr { margin-top: var(--s8); display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s8); padding-bottom: var(--s8); }
+  .wr__item { display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s4); min-width: 0; }
+  .wr__head { display: flex; align-items: baseline; gap: var(--s4); max-width: 46rem; }
+  .wr__n { margin: 0; font: 400 var(--t-small)/1.4 var(--mono); color: var(--faint); font-variant-numeric: tabular-nums; flex: none; }
+  .wr__head h2.label { font-size: var(--t-h3); }
+  .wr__note { margin-top: var(--s2); max-width: 40rem; font-size: var(--t-small); line-height: 1.6; color: var(--muted); }
+  .wr__stage { min-width: 0; border: 1px solid var(--rule); border-radius: var(--radius); padding: clamp(1.1rem, 3vw, 2rem); background: var(--bg-1); }
+  .wr__stage--plaque,
+  .wr__stage--terminal { border: 0; padding: 0; background: transparent; }
+  .wr__foot { max-width: 42rem; font-size: var(--t-small); line-height: 1.7; color: var(--muted); }
+  .wr__foot code { font: 400 .82em/1 var(--mono); padding: .2em .4em; border-radius: 4px; background: var(--bg-2); color: var(--bone-dim); border: 1px solid var(--rule); }
+  @media (max-width: 640px) {
+    .wr { margin-top: var(--s6); gap: var(--s6); }
+    .wr__head { gap: var(--s3); }
+    .wr__stage { padding: 1rem; }
+  }
+</style>

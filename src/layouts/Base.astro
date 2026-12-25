@@ -6,6 +6,7 @@ import TopBar from "../components/TopBar.astro";
 import Palette from "../components/Palette.astro";
 import Seal from "../components/Seal.astro";
 import Kanji from "../components/Kanji.astro";
+import Webring from "../components/Webring.astro";
 // the seven virtues of bushidō, along the footer; each names itself on hover, focus or tap
 const virtues = [["義", "rectitude"], ["勇", "courage"], ["仁", "benevolence"], ["礼", "respect"], ["誠", "honesty"], ["名誉", "honour"], ["忠義", "loyalty"]];
 import { site } from "../config";
@@ -110,6 +111,9 @@ const csp = [
     <ul class="virtues" aria-label="The seven virtues of bushidō">
       {virtues.map(([k, en]) => <li tabindex="0"><Kanji text={k} /><span class="virtue__en">{en}</span></li>)}
     </ul>
+    <div class="foot__ring">
+      <Webring variant="ribbon" />
+    </div>
     <p class="foot__who">
       <Seal />
       <span><span class="foot__name">{site.profile.name}</span>, {site.profile.tagline.join(", ").toLowerCase()}</span>
@@ -175,11 +179,13 @@ const csp = [
   .foot a { color: var(--fg); transition: color .2s; }
   .foot a:hover { color: var(--bone); }
   .foot__end { text-align: right; }
+  .foot__ring { grid-column: 1 / -1; min-width: 0; margin-bottom: var(--s2); padding-bottom: var(--s5); border-bottom: 1px solid var(--rule); }
   @media (max-width: 860px) {
     .main { padding-block: var(--s6) 0; }
     .foot { grid-template-columns: 1fr; gap: var(--s2); padding-block: var(--s5); font-size: .875rem; }
     .virtues li { font-size: 1.125rem; }
     .foot nav { flex-wrap: wrap; gap: var(--s2) var(--s5); }
     .foot__end { text-align: left; }
+    .foot__ring { margin-bottom: 0; padding-bottom: var(--s4); }
   }
 </style>
