@@ -14,7 +14,7 @@ const manifest = join(dist, "og/cards.json");
 if (!existsSync(manifest)) { console.log("og-cards: no manifest, nothing to do"); process.exit(0); }
 const cards = JSON.parse(readFileSync(manifest, "utf8"));
 const fallback = join(dist, "assets/og.png");
-const font = (p) => pathToFileURL(join(root, "node_modules", p)).href;
+const mapleFont = pathToFileURL(join(root, "public/fonts/maple-mono-variable.woff2")).href;
 
 const chrome = [process.env.CHROME, "google-chrome", "google-chrome-stable", "chromium", "chromium-browser"]
   .filter(Boolean).find((c) => spawnSync(c, ["--version"], { stdio: "ignore" }).status === 0);
@@ -38,20 +38,18 @@ function html(card) {
   const byWord = maxWord > 11 ? Math.floor(750 / (maxWord * 0.62)) : 100;
   const size = Math.max(40, Math.min(byLen, byWord));
   return `<!doctype html><html><head><meta charset="utf-8"><style>
-@font-face{font-family:JB;src:url(${font("@fontsource-variable/jetbrains-mono/files/jetbrains-mono-latin-wght-normal.woff2")});font-weight:100 800}
-@font-face{font-family:IS;src:url(${font("@fontsource-variable/instrument-sans/files/instrument-sans-latin-wght-normal.woff2")});font-weight:400 700}
-@font-face{font-family:SM;src:url(${font("@fontsource/shippori-mincho/files/shippori-mincho-latin-500-normal.woff")});font-weight:500}
+@font-face{font-family:M;src:url(${mapleFont});font-weight:100 800}
 *{margin:0;box-sizing:border-box}
 html,body{width:1200px;height:630px;overflow:hidden}
-body{position:relative;font-family:IS;color:#e1e5ea;background:radial-gradient(circle 560px at 1010px 250px,rgba(143,179,232,.08),transparent 70%),radial-gradient(circle 320px at 1010px 250px,rgba(236,232,222,.05),transparent 70%),#0b0e13}
+body{position:relative;font-family:M;color:#e1e5ea;background:radial-gradient(circle 560px at 1010px 250px,rgba(143,179,232,.08),transparent 70%),radial-gradient(circle 320px at 1010px 250px,rgba(236,232,222,.05),transparent 70%),#0b0e13}
 .top{position:absolute;left:80px;top:72px;display:flex;align-items:center;gap:16px;font-size:24px;color:#939eab}
-.top b{font-family:JB;font-weight:600;letter-spacing:-.5px;color:#eef0f3}
+.top b{font-weight:600;letter-spacing:-.5px;color:#eef0f3}
 .kind{color:#8fb3e8}
-.title{position:absolute;left:76px;top:170px;width:760px;font-family:SM;font-weight:500;font-size:${size}px;line-height:1.08;letter-spacing:-1px;color:#eef0f3}
+.title{position:absolute;left:76px;top:170px;width:760px;font-weight:500;font-size:${size}px;line-height:1.08;letter-spacing:-1px;color:#eef0f3}
 .meta{position:absolute;left:80px;bottom:150px;width:760px;font-size:28px;color:#b6bec8}
 .meta i{font-style:normal;color:${t.c}}
 .foot{position:absolute;left:80px;bottom:70px;display:flex;gap:18px;align-items:baseline;font-size:24px;color:#939eab}
-.foot b{font-family:JB;font-weight:600;font-size:26px;letter-spacing:-.6px;color:#eef0f3}
+.foot b{font-weight:600;font-size:26px;letter-spacing:-.6px;color:#eef0f3}
 .moon{position:absolute;left:880px;top:130px;width:260px;height:260px;filter:drop-shadow(0 0 40px ${t.c}33)}
 </style></head><body>
 <div class="top"><b>aaadarsh1337</b><span>·</span><span class="kind">${esc(card.kind)}</span></div>

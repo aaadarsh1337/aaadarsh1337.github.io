@@ -91,7 +91,7 @@
 
 /* --- code listings --------------------------------------------------------------- */
 .listing { border: 1px solid var(--rule); border-radius: var(--radius); }
-.listing__file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone-dim); font: 400 .9em/1 var(--mono); }
+.listing__file { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--bone-dim); font: 400 .9em/1 var(--code); }
 .listing__file::before { content: "\00B7"; margin-right: var(--s4); color: var(--faint); }
 /* The code element is as wide as its longest line, and a highlighted line fills that width,
    so the highlight bar stays behind the text when you scroll sideways. */

@@ -1,10 +1,21 @@
-@import "@fontsource/shippori-mincho/latin-500.css";
-@import "@fontsource/shippori-mincho/latin-600.css";
-@import "@fontsource-variable/instrument-sans/wght.css";
-@import "@fontsource-variable/instrument-sans/wght-italic.css";
-@import "@fontsource-variable/newsreader/opsz.css";
 @import "@fontsource-variable/jetbrains-mono/wght.css";
 @import "./tokens.css";
+
+/* Maple Mono, self-hosted: the site's voice. JetBrains Mono (above) is kept for code. */
+@font-face {
+  font-family: "Maple Mono Variable";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/maple-mono-variable.woff2") format("woff2-variations");
+}
+@font-face {
+  font-family: "Maple Mono Variable";
+  font-style: italic;
+  font-display: swap;
+  font-weight: 100 800;
+  src: url("/fonts/maple-mono-variable-italic.woff2") format("woff2-variations");
+}
 
 /* ---------- base ---------- */
 *, *::before, *::after { box-sizing: border-box; }
@@ -153,11 +164,10 @@ h2.label > a:hover { color: var(--bone); }
    Page titles are set large in the same serif. */
 :root {
   --crescent: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M15.5 2.5a9.5 9.5 0 1 0 6 16.9A8 8 0 0 1 15.5 2.5z'/%3E%3C/svg%3E");
-  --display: "Shippori Mincho", var(--sans);
+  --display: var(--serif);
   --moon-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Ccircle cx='12' cy='12' r='11' fill-opacity='.26'/%3E%3Cpath d='M12 1A11 11 0 0 1 12 23A0 11 0 0 1 12 1Z'/%3E%3C/svg%3E");
-  /* Type has one job each: JetBrains Mono is me (my name wherever it appears, my bio) and
-     code; Shippori Mincho is the site's structure (page titles, section headings);
-     Instrument Sans is everything else. */
+  /* One voice everywhere: Maple Mono is the site's structure, body, UI and my own name/bio.
+     JetBrains Mono is reserved for code blocks and inline code. */
   --voice: var(--mono);
 }
 :is(.b-h, h2.label, .tb__h, .month__h, .prose h2) {
@@ -199,7 +209,7 @@ h2.label > a { margin-left: auto; font-family: var(--sans); }
 .prose ol li::marker { color: var(--muted); }
 .prose hr { border: 0; height: 1px; /* taste-skill-ignore: renders the author's own --- */ background: var(--rule); margin-block: 2.5em; }
 .prose :not(pre) > code {
-  font: 400 .84em/1 var(--mono);
+  font: 400 .84em/1 var(--code);
   padding: .2em .4em; border-radius: 4px;
   background: var(--bg-2); color: var(--bone-dim);
   border: 1px solid var(--rule);
@@ -312,7 +322,7 @@ h2.label > a { margin-left: auto; font-family: var(--sans); }
 }
 .diagram__view foreignObject { overflow: visible; }
 .diagram__view p { text-wrap: initial; }
-.diagram__src { margin: 0; overflow-x: auto; font: 400 .85rem/1.6 var(--mono); color: var(--fg-2); }
+.diagram__src { margin: 0; overflow-x: auto; font: 400 .85rem/1.6 var(--code); color: var(--fg-2); }
 .diagram[data-ready] .diagram__src { display: none; }
 
 /* figures */
@@ -346,7 +356,7 @@ h2.label > a { margin-left: auto; font-family: var(--sans); }
 .code {
   margin: 0; padding: var(--s4) var(--s5) var(--s5);
   overflow-x: auto;
-  font: 400 .875rem/1.65 var(--mono);
+  font: 400 .875rem/1.65 var(--code);
   color: var(--fg-2);
   tab-size: 4;
   scrollbar-width: thin; scrollbar-color: var(--rule-2) transparent;
@@ -385,7 +395,7 @@ h2.label > a { margin-left: auto; font-family: var(--sans); }
 .label > a.btn { align-self: center; font-size: var(--t-small); color: var(--fg); }
 
 kbd {
-  font: 400 .72rem/1 var(--mono); color: var(--muted);
+  font: 400 .72rem/1 var(--code); color: var(--muted);
   padding: .25em .45em; border: 1px solid var(--rule-2); border-bottom-width: 2px; border-radius: 4px;
 }
 

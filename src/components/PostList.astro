@@ -42,12 +42,12 @@ const { posts } = Astro.props;
   .chiplet--cat { background: color-mix(in srgb, var(--lantern) 12%, var(--bg-1)); color: var(--lantern); }
   .chiplet--feat { background: color-mix(in srgb, var(--blue) 12%, var(--bg-1)); color: var(--blue); }
   .chiplet__moon { width: .8em; height: .8em; background: currentColor; -webkit-mask: var(--crescent) center / contain no-repeat; mask: var(--crescent) center / contain no-repeat; }
-  .post__title { margin-top: var(--s4); font: 500 clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)/1.12 "Shippori Mincho", var(--sans); letter-spacing: -.01em; }
+  .post__title { margin-top: var(--s4); font: 500 clamp(1.75rem, 1.3rem + 1.6vw, 2.5rem)/1.12 var(--display); letter-spacing: -.01em; }
   .post__title a { color: var(--bone); }
   .post__title a::after { content: ""; position: absolute; inset: 0; border-radius: 6px; }
   .post:hover .post__title a { color: var(--blue); }
   .post__side { display: grid; align-content: space-between; gap: var(--s5); }
-  .post__sum { font: 400 1.1875rem/1.55 "Newsreader Variable", Georgia, serif; color: var(--fg); text-wrap: pretty; }
+  .post__sum { font: 400 1.1875rem/1.55 var(--sans); color: var(--fg); text-wrap: pretty; }
   .post__foot { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s5); }
   .post__meta { font-size: var(--t-small); color: var(--fg-2); }
   .post__go { font-size: var(--t-body); color: var(--bone); }

@@ -57,11 +57,13 @@
   --sh-link: #8bb3ad;
   --sh-number: #d2b177;
 
-  /* type */
-  --serif: "Shippori Mincho", "Iowan Old Style", "Palatino Linotype", Georgia, serif;
-  --sans: "Instrument Sans Variable", "Instrument Sans", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
-  /* one monospace for "me" (the name, the bio) and for code */
-  --mono: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  /* type: Maple Mono is the site's voice (headings, body, UI, name, bio);
+     JetBrains Mono stays on code so listings keep their familiar metrics. */
+  --maple: "Maple Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --code: "JetBrains Mono Variable", ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace;
+  --serif: var(--maple);
+  --sans: var(--maple);
+  --mono: var(--maple);
 
   --t-micro: 0.75rem;     /* 12: only for uppercase-free tiny marks */
   --t-meta: 0.875rem;     /* 14: small */
@@ -84,7 +86,7 @@
   --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem; --s10: 8rem;
 
   --gap: var(--s9);          /* between sections; tighter on phones (global.css) */
-  --measure: 40rem;          /* ≈ 68ch of 18px Instrument Sans */
+  --measure: 40rem;          /* ≈ 59ch of 18px Maple Mono */
   --content: 48rem;          /* listings, tables, page furniture */
   --margin: clamp(1.25rem, 2.2vw, 2rem);   /* the page's one pair of outer margins */
   --radius: 6px;

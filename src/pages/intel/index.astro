@@ -291,7 +291,7 @@ const jsonld = {
 
   .cmds { list-style: none; margin-top: 0; display: grid; gap: var(--s2); }
   .cmds li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: .6rem .8rem; background: var(--bg-1); }
-  .cmds code { font: 400 .9375rem/1.5 var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+  .cmds code { font: 400 .9375rem/1.5 var(--code); color: var(--fg); overflow-wrap: anywhere; }
   .cmds .meta { font-size: var(--t-body); color: var(--fg-2); }
 
   .facts { margin: 0; display: grid; gap: var(--s2); }
@@ -312,7 +312,7 @@ const jsonld = {
   .takeaways li { padding: var(--s5); background: var(--bg-1); }
   .takeaways h3 { font: 400 var(--t-lede)/1.25 var(--sans); letter-spacing: -.015em; color: var(--bone); }
   .takeaways p { margin-top: var(--s3); font-size: var(--t-body); line-height: 1.55; color: var(--fg); }
-  .takeaways code, .method code { font: 400 .85em var(--mono); color: var(--bone-dim); }
+  .takeaways code, .method code { font: 400 .85em var(--code); color: var(--bone-dim); }
 
   .how { margin-top: var(--s5); display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: var(--s7); }
   .steps { list-style: none; display: grid; gap: var(--s4); }
@@ -330,7 +330,7 @@ const jsonld = {
   .bars li .cp { position: relative; z-index: 1; }
   .more { margin-top: var(--s3); }
   .warn { margin: calc(-1 * var(--s2)) 0 var(--s5); padding: var(--s3) var(--s4); border-left: 2px solid var(--lantern); background: color-mix(in srgb, var(--lantern) 7%, transparent); font-size: var(--t-small); line-height: 1.55; color: var(--fg-2); }
-  .warn code { font: 400 .95em var(--mono); color: var(--bone-dim); }
+  .warn code { font: 400 .95em var(--code); color: var(--bone-dim); }
 
   .cmd { list-style: none; display: grid; gap: var(--s3); }
   .cmd li { padding: var(--s4); background: var(--bg-1); border-radius: 6px; min-width: 0; }
@@ -338,7 +338,7 @@ const jsonld = {
   .cmd__n { color: var(--blue); font-variant-numeric: tabular-nums; }
   .cmd__count { font-variant-numeric: tabular-nums; }
   .cmd__one { margin-top: var(--s2); display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); }
-  .cmd__one code, .cmd__long summary code { font: 400 .9375rem/1.55 var(--mono); color: var(--bone); overflow-wrap: anywhere; white-space: pre-wrap; font-variant-ligatures: none; }
+  .cmd__one code, .cmd__long summary code { font: 400 .9375rem/1.55 var(--code); color: var(--bone); overflow-wrap: anywhere; white-space: pre-wrap; font-variant-ligatures: none; }
   .cmd__long { margin-top: var(--s2); }
   .cmd__long summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); cursor: pointer; list-style: none; }
   .cmd__long summary::-webkit-details-marker { display: none; }
@@ -351,7 +351,7 @@ const jsonld = {
   .cols--files { margin-top: 0; }
   .rows { list-style: none; display: grid; gap: var(--s2); }
   .rows li { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--s2) var(--s4); padding: .6rem .8rem; background: var(--bg-1); border-radius: 6px; min-width: 0; }
-  .rows code { font: 400 .9375rem/1.5 var(--mono); color: var(--fg); overflow-wrap: anywhere; min-width: 0; }
+  .rows code { font: 400 .9375rem/1.5 var(--code); color: var(--fg); overflow-wrap: anywhere; min-width: 0; }
   .rows .hash { flex: 1 1 100%; word-break: break-all; color: var(--bone); letter-spacing: .01em; }
   .rows__end { display: inline-flex; align-items: center; gap: var(--s3); margin-left: auto; }
   .rows .meta { font-size: var(--t-small); color: var(--fg-2); font-variant-numeric: tabular-nums; }
@@ -362,7 +362,7 @@ const jsonld = {
 
   .evs { list-style: none; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s2) var(--s5); }
   .evs li { display: grid; grid-template-columns: minmax(0, 1fr) auto 3.75rem; align-items: baseline; gap: var(--s3); padding: .5rem .8rem; background: var(--bg-1); border-radius: 6px; }
-  .evs code { font: 400 .875rem/1.4 var(--mono); color: var(--fg); overflow-wrap: anywhere; }
+  .evs code { font: 400 .875rem/1.4 var(--code); color: var(--fg); overflow-wrap: anywhere; }
   .evs .meta { font-size: var(--t-small); color: var(--fg-2); font-variant-numeric: tabular-nums; }
   .evs__pct { font-size: var(--t-small); color: var(--blue); text-align: right; font-variant-numeric: tabular-nums; }
 
@@ -374,7 +374,7 @@ const jsonld = {
   .snips { list-style: none; margin-top: var(--s5); display: grid; gap: var(--s3); }
   .snips__k { font-size: var(--t-small); color: var(--fg-2); margin-bottom: var(--s1); }
   .snip { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); padding: .7rem .9rem; background: var(--bg-1); border-radius: 6px; }
-  .snip code { font: 400 .875rem/1.55 var(--mono); color: var(--bone); overflow-wrap: anywhere; font-variant-ligatures: none; }
+  .snip code { font: 400 .875rem/1.55 var(--code); color: var(--bone); overflow-wrap: anywhere; font-variant-ligatures: none; }
   .snip code::before { content: "$ "; color: var(--faint); }
 
   @media (hover: hover) {
