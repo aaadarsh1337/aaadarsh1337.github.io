@@ -146,7 +146,7 @@ const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 0);
   .head__kicker { margin-top: var(--s5); }
   .head__title { margin-top: var(--s5); overflow-wrap: anywhere; }
   .head__title[style*="--title-chars"] {
-    font-size: min(clamp(3rem, 1.6rem + 5vw, 6rem), calc(100cqi / (var(--title-chars) * 0.61)));
+    font-size: min(clamp(1.875rem, 1.2rem + 3.8vw, 4.25rem), calc(100cqi / (var(--title-chars) * 0.61)));
     overflow-wrap: normal;
   }
   .head__stand { margin-top: var(--s5); font-size: var(--t-lede); line-height: 1.45; color: var(--fg); }
@@ -171,7 +171,7 @@ const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 0);
 
   .head__title--compact { font-size: var(--t-title); line-height: 1.1; text-wrap: balance; }
   .layout { margin-top: var(--s7); min-width: 0; }
-  .body { max-width: none; font-size: 1.15625rem; min-width: 0; }
+  .body { max-width: none; font-size: 1rem; min-width: 0; }
   .body > :global(:first-child) { margin-top: 0; }
   .body :global(.listing), .body :global(.figure), .body :global(.table), .body :global(.diagram) { max-width: 100%; }
 
@@ -197,12 +197,12 @@ const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 0);
   .pager__a { display: grid; gap: var(--s2); padding: var(--s5); background: var(--bg-1); border: 1px solid var(--rule); border-radius: var(--radius); transition: background-color .2s; }
   .pager__a:hover { background: var(--bg-2); }
   .pager__a--next { text-align: right; }
-  .pager__t { font: 500 1.25rem/1.3 var(--sans); color: var(--fg); transition: color .2s; }
+  .pager__t { font: 500 1.125rem/1.3 var(--sans); color: var(--fg); transition: color .2s; }
   .pager__a:hover .pager__t { color: var(--bone); }
 
   @media (max-width: 640px) {
     .article { padding: var(--s5) 0; border: 0; background: none; }
-    .body { font-size: 1.0625rem; }
+    .body { font-size: 0.9375rem; }
     .specs { gap: var(--s5); }
     .specs__facts { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s5) var(--s5); width: 100%; }
     .specs__facts { margin-left: 0; overflow: visible; }

@@ -182,7 +182,7 @@ h2.label > a:hover { color: var(--bone); }
   -webkit-mask: var(--moon-mask) center / contain no-repeat; mask: var(--moon-mask) center / contain no-repeat;
 }
 h2.label > a { margin-left: auto; font-family: var(--sans); }
-.page-title { font: 500 clamp(2.25rem, 1rem + 5.5vw, 6rem)/1.05 var(--display); letter-spacing: -.02em; color: var(--bone); overflow-wrap: anywhere; }
+.page-title { font: 500 clamp(1.875rem, 1.2rem + 3.8vw, 4.25rem)/1.06 var(--display); letter-spacing: -.02em; color: var(--bone); overflow-wrap: anywhere; }
 .page-title sup { margin-left: .2em; font: 400 .26em/1 var(--sans); letter-spacing: 0; color: var(--blue); vertical-align: 2.4em; font-variant-numeric: tabular-nums; }
 
 /* breadcrumbs: the path parts you can follow are blue */

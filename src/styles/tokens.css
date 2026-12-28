@@ -66,27 +66,27 @@
   --mono: var(--maple);
 
   --t-micro: 0.75rem;     /* 12: only for uppercase-free tiny marks */
-  --t-meta: 0.875rem;     /* 14: small */
-  --t-small: 0.875rem;    /* 14: small, UI */
-  --t-ui: 1rem;           /* 16 */
-  --t-body: 1.125rem;     /* 18: prose */
-  --t-lede: 1.375rem;     /* 22 */
-  --t-h3: 1.25rem;        /* 20 */
-  --t-h2: clamp(1.75rem, 1.3rem + 1.6vw, 2.25rem);   /* 28 → 36 section headings */
-  --t-statement: clamp(1.375rem, 0.8rem + 2.2vw, 2.25rem);  /* large-set statements: ≤24 phone, ≤32 tablet, 36 desktop */
-  --t-title: clamp(2.25rem, 1.5rem + 2.6vw, 3.5rem);    /* 36 → 56 page titles */
-  --t-name: clamp(2.75rem, 1.8rem + 3.6vw, 4.25rem);    /* 44 → 68 home name */
+  --t-meta: 0.8125rem;    /* 13: small */
+  --t-small: 0.8125rem;   /* 13: small, UI */
+  --t-ui: 0.9375rem;      /* 15 */
+  --t-body: clamp(0.9375rem, 0.9rem + 0.2vw, 1rem);         /* 15 → 16: prose & body */
+  --t-lede: clamp(1.0625rem, 0.96rem + 0.45vw, 1.25rem);    /* 17 → 20 */
+  --t-h3: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);       /* 17 → 19 */
+  --t-h2: clamp(1.375rem, 1.15rem + 1vw, 1.875rem);         /* 22 → 30 section headings */
+  --t-statement: clamp(1.25rem, 0.9rem + 1.4vw, 1.875rem);  /* 20 → 30 large-set statements */
+  --t-title: clamp(1.875rem, 1.4rem + 2vw, 3rem);           /* 30 → 48 page titles */
+  --t-name: clamp(2.25rem, 1.6rem + 3vw, 3.75rem);          /* 36 → 60 home name */
 
   --lh-tight: 1.15;
   --lh-ui: 1.45;
-  --lh-prose: 1.72;
+  --lh-prose: 1.68;
 
   /* space: 4px base */
   --s1: 0.25rem; --s2: 0.5rem; --s3: 0.75rem; --s4: 1rem; --s5: 1.5rem;
   --s6: 2rem; --s7: 3rem; --s8: 4rem; --s9: 6rem; --s10: 8rem;
 
   --gap: var(--s9);          /* between sections; tighter on phones (global.css) */
-  --measure: 40rem;          /* ≈ 59ch of 18px Maple Mono */
+  --measure: 44rem;          /* ≈ 70ch of 16px Maple Mono */
   --content: 48rem;          /* listings, tables, page furniture */
   --margin: clamp(1.25rem, 2.2vw, 2rem);   /* the page's one pair of outer margins */
   --radius: 6px;

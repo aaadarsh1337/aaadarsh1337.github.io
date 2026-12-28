@@ -268,7 +268,7 @@ const jsonld = {
   .kpis { margin: var(--s8) 0 0; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
   .kpis div { container-type: inline-size; min-width: 0; padding: var(--s5); background: var(--bg-1); display: flex; flex-direction: column-reverse; gap: var(--s3); }
   .kpis dt { font-size: var(--t-body); color: var(--fg-2); }
-  .kpis dd { margin: 0; font: 400 clamp(1.5rem, 17cqi, 3.25rem)/1 var(--sans); white-space: nowrap; letter-spacing: -.04em; color: var(--bone); font-variant-numeric: tabular-nums; }
+  .kpis dd { margin: 0; font: 400 clamp(1.25rem, 15cqi, 3rem)/1 var(--sans); white-space: nowrap; letter-spacing: -.04em; color: var(--bone); font-variant-numeric: tabular-nums; }
   .kpis small { font-size: .5em; color: var(--fg-2); margin-left: .1em; }
 
   .sec { margin-top: var(--gap); }
@@ -278,16 +278,17 @@ const jsonld = {
   .chart__cap b { color: var(--lily); font-weight: 400; }
 
   .cols { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s7); margin-top: var(--s5); }
-  .cols--sec { margin-top: 0; }
-  .cols--sec .sec { margin-top: var(--gap); }
+  .cols--sec { margin-top: 0; gap: 0 var(--s7); }
+  .cols--sec .sec { margin-top: var(--gap); display: grid; grid-template-rows: subgrid; grid-row: span 4; gap: 0; align-content: start; }
+  .cols--sec .sec > :is(.bars, .facts) { align-self: start; }
   .h3 { font-size: var(--t-body); color: var(--bone); margin-bottom: var(--s4); }
   .bars { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin-top: 0; }
   .cols .bars { margin-top: 0; }
-  .bars li { position: relative; display: flex; justify-content: space-between; gap: var(--s4); min-width: 0; padding: .55rem .8rem; font-size: var(--t-body); line-height: 1.3; }
+  .bars li { position: relative; display: flex; align-items: center; gap: var(--s3); min-width: 0; padding: .55rem .8rem; font-size: var(--t-body); line-height: 1.3; }
   .bars li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: color-mix(in srgb, var(--blue) 17%, var(--bg)); }
   .bars li:first-child::before { background: color-mix(in srgb, var(--lily) 22%, var(--bg)); }
-  .bars__k { position: relative; flex: 0 1 auto; min-width: 0; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-  .bars__v { position: relative; color: var(--fg-2); font-variant-numeric: tabular-nums; }
+  .bars__k { position: relative; flex: 1 1 0%; min-width: 0; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bars__v { position: relative; flex: none; margin-left: auto; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 
   .cmds { list-style: none; margin-top: 0; display: grid; gap: var(--s2); }
   .cmds li { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s4); padding: .6rem .8rem; background: var(--bg-1); }
@@ -297,7 +298,7 @@ const jsonld = {
   .facts { margin: 0; display: grid; gap: var(--s2); }
   .facts div { display: flex; justify-content: space-between; align-items: baseline; gap: var(--s3); padding: .7rem .8rem; background: var(--bg-1); }
   .facts dt { font-size: var(--t-body); color: var(--fg-2); }
-  .facts dd { margin: 0; font-size: var(--t-body); color: var(--bone); font-variant-numeric: tabular-nums; }
+  .facts dd { margin: 0; text-align: right; font-size: var(--t-body); color: var(--bone); font-variant-numeric: tabular-nums; }
 
   .seen__grid { margin-top: var(--s5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s6) var(--s5); align-items: start; }
   .seen__fig { margin: 0; }
@@ -326,7 +327,7 @@ const jsonld = {
   .cp { flex: none; display: inline-grid; place-items: center; width: 2rem; height: 2rem; margin: -.4rem -.4rem -.4rem 0; border: 0; border-radius: 6px; background: none; color: var(--fg-2); cursor: pointer; position: relative; transition: color .2s, background-color .2s; }
   .cp:hover { color: var(--bone); background: var(--bg-3); }
   .cp[data-done] { color: var(--sage); }
-  .cp[data-done]::after { content: attr(data-done); position: absolute; right: 100%; margin-right: .3rem; font: 400 var(--t-small)/1 var(--sans); white-space: nowrap; }
+  .cp[data-done]::after { content: attr(data-done); position: absolute; right: 100%; margin-right: .3rem; padding: .15em .4em; border-radius: 4px; background: var(--bg-2); font: 400 var(--t-small)/1 var(--sans); white-space: nowrap; }
   .bars li .cp { position: relative; z-index: 1; }
   .more { margin-top: var(--s3); }
   .warn { margin: calc(-1 * var(--s2)) 0 var(--s5); padding: var(--s3) var(--s4); border-left: 2px solid var(--lantern); background: color-mix(in srgb, var(--lantern) 7%, transparent); font-size: var(--t-small); line-height: 1.55; color: var(--fg-2); }
@@ -368,10 +369,10 @@ const jsonld = {
   .evs__pct { font-size: var(--t-small); color: var(--blue); text-align: right; font-variant-numeric: tabular-nums; }
 
   .dls { list-style: none; display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--s3); }
-  .dls a { position: relative; display: grid; gap: 2px; padding: var(--s4) var(--s5); background: var(--bg-1); border-radius: 6px; transition: background-color .2s; }
+  .dls a { position: relative; display: grid; gap: 2px; padding: var(--s4) var(--s7) var(--s4) var(--s5); background: var(--bg-1); border-radius: 6px; transition: background-color .2s; }
   .dls a:hover { background: var(--bg-2); }
-  .dls__name { font: 500 var(--t-ui)/1.3 var(--mono); color: var(--bone); }
-  .dls__what { font-size: var(--t-small); color: var(--fg-2); }
+  .dls__name { min-width: 0; font: 500 var(--t-ui)/1.3 var(--mono); color: var(--bone); }
+  .dls__what { min-width: 0; font-size: var(--t-small); color: var(--fg-2); }
   .snips { list-style: none; margin-top: var(--s5); display: grid; gap: var(--s3); }
   .snips__k { font-size: var(--t-small); color: var(--fg-2); margin-bottom: var(--s1); }
   .snip { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); min-width: 0; padding: .7rem .9rem; background: var(--bg-1); border-radius: 6px; }
@@ -388,7 +389,16 @@ const jsonld = {
     .evs { grid-template-columns: minmax(0, 1fr); }
     .dls { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .cols, .how, .seen__grid { grid-template-columns: minmax(0, 1fr); gap: var(--s5); }
+    .cols--sec { gap: 0; }
+    .cols--sec .sec { display: block; grid-row: auto; }
     .takeaways { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 640px) {
+    .kpis div { padding: var(--s4); }
+    .kpis dt { font-size: var(--t-small); }
+    .facts dt, .facts dd { font-size: var(--t-small); }
+    .evs li { grid-template-columns: minmax(0, 1fr) auto 3.4rem; gap: var(--s2); padding: .45rem .65rem; }
+    .evs code { font-size: .8125rem; }
   }
 </style>
 

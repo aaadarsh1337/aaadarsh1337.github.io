@@ -17,7 +17,7 @@ const ticks: typeof series = [];
 for (const [i, d] of series.entries()) {
   if (!(i === 0 || i === last || d.day.endsWith("-01"))) continue;
   const prev = ticks.length ? series.indexOf(ticks[ticks.length - 1]) : -Infinity;
-  if (i !== last && ((i - prev) * step < 64 || (last - i) * step < 64)) continue;
+  if (i !== last && ((i - prev) * step < 68 || (last - i) * step < 68)) continue;
   ticks.push(d);
 }
 ---

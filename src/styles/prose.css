@@ -145,11 +145,11 @@
    ========================================================================== */
 @media (max-width: 640px) {
   /* headings: smaller, so they wrap in fewer lines */
-  .prose h2 { font-size: 1.5rem; line-height: 1.25; margin-top: 2rem; padding-top: 1.25rem; text-wrap: balance; }
+  .prose h2 { font-size: 1.3125rem; line-height: 1.25; margin-top: 2rem; padding-top: 1.25rem; text-wrap: balance; }
   .prose h2:first-child, .prose hr + h2 { margin-top: 0; padding-top: 0; }
   .prose hr + h2 { margin-top: 1.35rem; }
   .prose h2::before { width: .5em; height: .5em; }
-  .prose h3 { font-size: 1.125rem; margin-top: 1.6rem; }
+  .prose h3 { font-size: 1.0625rem; margin-top: 1.6rem; }
 
   /* inline code: quiet, same height as the sentence around it */
   .prose :not(pre) > code { font-size: .85em; line-height: inherit; padding: .05em .3em; border: 0; box-decoration-break: clone; -webkit-box-decoration-break: clone; }

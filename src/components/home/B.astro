@@ -131,11 +131,11 @@ import { bioHtml } from "../../lib/bio";
   @keyframes twinkle { 0%, 100% { opacity: var(--o); } 50% { opacity: calc(var(--o) * .25); } }
   .b-tonight { font-size: var(--t-small); color: var(--fg-2); }
   :global(html[data-lunar="full"]) .b-tonight { color: var(--bone); text-shadow: 0 0 14px color-mix(in srgb, var(--moon) 45%, transparent); }
-  .b-name { margin-top: var(--s4); font: 600 clamp(2.75rem, 1rem + 5vw, 4.75rem)/1.05 var(--voice); letter-spacing: -.045em; color: var(--bone); }
+  .b-name { margin-top: var(--s4); font: 600 clamp(2.25rem, 1.2rem + 3.8vw, 4rem)/1.05 var(--voice); letter-spacing: -.045em; color: var(--bone); }
   .b-tag { margin-top: var(--s4); display: flex; flex-wrap: wrap; gap: 0 .6em; font-size: var(--t-body); color: var(--blue); letter-spacing: .01em; }
   .b-tagi { white-space: nowrap; }
   .b-tagdot { color: var(--muted); }
-  .b-lede { margin-top: var(--s6); max-width: 36rem; font: 400 clamp(1rem, .9rem + .4vw, 1.1875rem)/1.75 var(--voice); letter-spacing: -.01em; color: var(--fg); text-wrap: pretty; }
+  .b-lede { margin-top: var(--s6); max-width: 38rem; font: 400 clamp(0.9375rem, 0.9rem + 0.25vw, 1.0625rem)/1.7 var(--voice); letter-spacing: -.01em; color: var(--fg); text-wrap: pretty; }
   .b-act { margin-top: var(--s6); display: flex; flex-wrap: wrap; gap: var(--s3); }
   @media (max-width: 440px) { .b-act { gap: var(--s2); } .b-act .btn { padding: 0 .65rem; } }   /* all three on one row on phones */
   .b-print { margin: 0; padding: var(--s3); background: color-mix(in srgb, var(--blue) 10%, var(--bg-2)); }
@@ -202,7 +202,6 @@ import { bioHtml } from "../../lib/bio";
     .b-tonight, .b-name { grid-column: 1; }
     .b-print { grid-column: 2; grid-row: 1 / 3; padding: 6px; }
     .b-tag, .b-lede, .b-act { grid-column: 1 / -1; }
-    .b-lede { font-size: 1.25rem; }
     .b-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
     .th__main { padding: var(--s5); }
     .th__grid, .res { grid-template-columns: minmax(0, 1fr); }
