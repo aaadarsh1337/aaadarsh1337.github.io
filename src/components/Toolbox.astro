@@ -47,12 +47,13 @@ const count = (tag: string) => writeups.filter((w) => w.tags.includes(tag)).leng
   .tb__row dd { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s2); align-items: center; }
   .tb__set { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--s2); margin-right: var(--s4); }
   .tb__k { font-size: var(--t-small); color: var(--muted); margin-right: 2px; }
-  .pill { display: inline-flex; align-items: center; gap: .55em; padding: .5rem .9rem; border-radius: 999px; background: var(--bg-2); font-size: .9375rem; line-height: 1.2; color: var(--fg); white-space: nowrap; }
+  .pill { display: inline-flex; align-items: center; flex-wrap: wrap; gap: .35em .55em; max-width: 100%; min-width: 0; padding: .5rem .9rem; border-radius: 1rem; background: var(--bg-2); font-size: .9375rem; line-height: 1.25; color: var(--fg); }
   .pill--link { background: color-mix(in srgb, var(--blue) 14%, var(--bg-2)); color: var(--bone); transition: background-color .2s; }
   .pill--link:hover { background: color-mix(in srgb, var(--blue) 24%, var(--bg-2)); }
   .pill__n { font-size: var(--t-small); color: var(--blue); }
   @media (max-width: 760px) {
     .tb__row { grid-template-columns: minmax(0, 1fr); gap: var(--s3); padding: var(--s4); }
+    .pill { white-space: normal; overflow-wrap: anywhere; }
     .tb__row dt { padding: 0; }
     .tb__set { margin-right: 0; }
     .tb__set .tb__k { flex-basis: 100%; }

@@ -142,7 +142,7 @@ const profiles = site.links.filter((l) => ["TryHackMe", "CTFtime", "pwn.college"
   .best__go { margin-top: var(--s5); }
   .best__sum { margin: var(--s6) 0 0; display: flex; flex-wrap: wrap; gap: var(--s3) var(--s7); }
   .best__sum div { display: flex; flex-direction: column-reverse; justify-content: flex-end; gap: 2px; }   /* numbers line up on top */
-  .best__sum dt { font-size: var(--t-small); color: var(--fg-2); }
+  .best__sum dt { font-size: var(--t-small); color: var(--fg-2); overflow-wrap: anywhere; }
   .best__sum dd { margin: 0; font: 400 2rem/1 var(--sans); letter-spacing: -.03em; color: var(--bone); font-variant-numeric: tabular-nums; }
 
   /* ---------- results: one card per placement, its moon as full as the finish ---------- */
@@ -213,4 +213,5 @@ const profiles = site.links.filter((l) => ["TryHackMe", "CTFtime", "pwn.college"
     .best__sum dd { font-size: 1.75rem; }
   }
   @media (max-width: 420px) { .profiles { grid-template-columns: minmax(0, 1fr); } }
+  @media (max-width: 360px) { .best__sum { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
 </style>

@@ -83,7 +83,7 @@ const identity = [
   .spec { margin: 0; display: grid; padding: var(--s3) var(--s5); background: var(--bg-1); }
   .spec div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s4); align-items: baseline; padding: .7rem 0; }
   .spec dt { font-size: var(--t-small); color: var(--fg-2); }
-  .spec dd { margin: 0; font-size: var(--t-body); color: var(--bone); }
+  .spec dd { margin: 0; min-width: 0; font-size: var(--t-body); color: var(--bone); overflow-wrap: anywhere; }
   .who__links { grid-column: 2; display: flex; flex-wrap: wrap; gap: var(--s3); align-self: start; }
 
   .sec { margin-top: var(--gap); scroll-margin-top: 6rem; }
@@ -92,12 +92,14 @@ const identity = [
 
 
   .repos { list-style: none; margin-top: var(--s5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
+  .repos li { min-width: 0; }
   .repos a { position: relative; display: grid; gap: var(--s2); height: 100%; padding: var(--s5); background: var(--bg-1); transition: background-color .2s; }
+  .repos a > * { min-width: 0; }
   .repos a:hover { background: var(--bg-2); }
-  .repo__name { font: 400 var(--t-lede)/1.25 var(--sans); letter-spacing: -.015em; color: var(--bone); }
+  .repo__name { font: 400 var(--t-lede)/1.25 var(--sans); letter-spacing: -.015em; color: var(--bone); overflow-wrap: anywhere; }
   .pin { color: var(--lily); margin-left: .3em; }
-  .repo__desc { font-size: var(--t-body); line-height: 1.5; color: var(--fg); }
-  .repo__meta { font-size: var(--t-small); color: var(--fg-2); }
+  .repo__desc { font-size: var(--t-body); line-height: 1.5; color: var(--fg); overflow-wrap: anywhere; }
+  .repo__meta { font-size: var(--t-small); color: var(--fg-2); overflow-wrap: anywhere; }
 
   .contact { margin-top: var(--s5); display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--s4); }
   .c { padding: var(--s5); background: var(--bg-1); }
@@ -107,7 +109,9 @@ const identity = [
   .copy { border: 0; border-radius: 999px; padding: .45rem .9rem; cursor: pointer; font: inherit; font-size: var(--t-small); background: var(--bg-3); color: var(--fg); }
   .copy:hover { color: var(--bone); background: var(--rule-2); }
   .profiles { list-style: none; margin-top: var(--s4); display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--s4); }
+  .profiles li { min-width: 0; }
   .profiles a { position: relative; display: grid; gap: 2px; padding: var(--s4) var(--s5); background: var(--bg-1); transition: background-color .2s; }
+  .profiles a > span { min-width: 0; overflow-wrap: anywhere; }
   .profiles a:hover { background: var(--bg-2); }
   .profiles a span:first-child { font-size: var(--t-body); color: var(--bone); }
   .profiles .meta { font-size: var(--t-small); color: var(--fg-2); }
@@ -119,6 +123,9 @@ const identity = [
     .spec { padding: var(--s2) var(--s4); }
     .spec div { grid-template-columns: 5.5rem minmax(0, 1fr); gap: var(--s3); padding: .55rem 0; }
     .profiles { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  }
+  @media (max-width: 640px) {
+    .repos, .contact { grid-template-columns: minmax(0, 1fr); }
   }
 </style>
 

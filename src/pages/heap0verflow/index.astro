@@ -105,7 +105,7 @@ const facts: [string, string, string?][] = [
   .spec { margin: 0; display: grid; padding: var(--s3) var(--s5); background: var(--bg-1); }
   .spec div { display: grid; grid-template-columns: 7rem minmax(0, 1fr); gap: var(--s4); align-items: baseline; padding: .7rem 0; }
   .spec dt { font-size: var(--t-small); color: var(--fg-2); }
-  .spec dd { margin: 0; font-size: var(--t-body); color: var(--bone); }
+  .spec dd { margin: 0; min-width: 0; font-size: var(--t-body); color: var(--bone); overflow-wrap: anywhere; }
   .who__links { margin: 0; display: flex; flex-wrap: wrap; gap: var(--s3); }
 
   /* the story: heading on the left, text on the right, the same rhythm all the way down */

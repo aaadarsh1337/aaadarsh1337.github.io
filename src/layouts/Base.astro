@@ -130,8 +130,22 @@ const csp = [
   <Palette />
   <div id="rmp-pet-root"></div>
   <script>
-    import { mountRetroPet } from "../components/pet/mountPet";
-    mountRetroPet("rmp-pet-root");
+    // The pet is mounted manually so the strict hash-only CSP stays untouched (Astro
+    // island bootstrap would add inline scripts). In dev, @vitejs/plugin-react's Fast
+    // Refresh wrapper needs its preamble before any JSX module evaluates, so install it
+    // before dynamically importing the React component tree.
+    (async () => {
+      if (import.meta.env.DEV) {
+        const refreshPath = "/@react-refresh";
+        const { injectIntoGlobalHook } = await import(/* @vite-ignore */ refreshPath);
+        injectIntoGlobalHook(window);
+        const w = window as unknown as Record<string, unknown>;
+        w.$RefreshReg$ = () => {};
+        w.$RefreshSig$ = () => (type: unknown) => type;
+      }
+      const { mountRetroPet } = await import("../components/pet/mountPet");
+      mountRetroPet("rmp-pet-root");
+    })();
     // heading moons wax down the page: a thin crescent at the first, nearly full at the last
     // (always a sliver of shadow, so even the last one reads as a moon, not a dot)
     import { decorPath } from "../lib/moon";

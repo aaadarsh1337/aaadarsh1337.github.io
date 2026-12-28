@@ -208,7 +208,7 @@ const longestWord = Math.max(...title.split(/\s+/).map((w) => w.length), 0);
     .specs__facts { margin-left: 0; overflow: visible; }
     .spec { margin-left: 0; padding: 0; border: 0; }
     .spec--full { grid-column: 1 / -1; }
-    .spec dd :global(.tag) { white-space: normal; overflow-wrap: anywhere; }
+    .spec dd :global(.tag), .spec dd :global(.tier) { white-space: normal; overflow-wrap: anywhere; }
     .specs__links { width: 100%; }
     .specs__btn { flex: 1; justify-content: center; }
     .files__table th, .files__table td { padding: .48rem .65rem; }

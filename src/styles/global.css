@@ -138,7 +138,7 @@ a:hover .cue--corner { translate: 2px -2px; }
 
 /* Section label: "- writeups" style, quiet. */
 h2.label {
-  display: flex; align-items: baseline; justify-content: flex-start; gap: var(--s4);
+  display: flex; flex-wrap: wrap; align-items: baseline; justify-content: flex-start; gap: var(--s2) var(--s4);
   font: 400 var(--t-h2)/1.15 var(--sans); color: var(--fg); letter-spacing: -.02em;
 }
 h2.label > a { order: 2; font-size: var(--t-body); letter-spacing: 0; color: var(--fg-2); }
@@ -182,7 +182,7 @@ h2.label > a:hover { color: var(--bone); }
   -webkit-mask: var(--moon-mask) center / contain no-repeat; mask: var(--moon-mask) center / contain no-repeat;
 }
 h2.label > a { margin-left: auto; font-family: var(--sans); }
-.page-title { font: 500 clamp(3rem, 1.6rem + 5vw, 6rem)/1 var(--display); letter-spacing: -.02em; color: var(--bone); }
+.page-title { font: 500 clamp(2.25rem, 1rem + 5.5vw, 6rem)/1.05 var(--display); letter-spacing: -.02em; color: var(--bone); overflow-wrap: anywhere; }
 .page-title sup { margin-left: .2em; font: 400 .26em/1 var(--sans); letter-spacing: 0; color: var(--blue); vertical-align: 2.4em; font-variant-numeric: tabular-nums; }
 
 /* breadcrumbs: the path parts you can follow are blue */
@@ -193,6 +193,7 @@ h2.label > a { margin-left: auto; font-family: var(--sans); }
 .prose { font-size: var(--t-body); line-height: var(--lh-prose); color: var(--fg); max-width: var(--measure); hanging-punctuation: first; }
 .prose > * + * { margin-top: 1.15em; }
 .prose p { text-wrap: pretty; }
+.prose :is(p, li, dd, blockquote, figcaption, h2, h3, h4, h5, h6) { overflow-wrap: anywhere; }
 .prose h2 {
   font: 500 var(--t-h2)/1.25 var(--sans); letter-spacing: -.012em; color: var(--bone);
   margin-top: 2.6em; margin-bottom: -.2em; scroll-margin-top: var(--s6);

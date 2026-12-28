@@ -260,8 +260,8 @@ const jsonld = {
 </Base>
 
 <style>
-  .sub { margin-top: var(--s5); display: flex; flex-wrap: wrap; align-items: center; font-size: var(--t-small); color: var(--fg-2); }
-  .live { width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: var(--s2); }
+  .sub { margin-top: var(--s5); font-size: var(--t-small); line-height: 1.6; color: var(--fg-2); }
+  .live { display: inline-block; width: 8px; height: 8px; border-radius: 50%; background: var(--muted); margin-right: var(--s2); vertical-align: .05em; }
   .live[data-live] { background: var(--blue); animation: pulse 3s ease-in-out infinite; }
   @keyframes pulse { 50% { opacity: .35; } }
 
@@ -281,12 +281,12 @@ const jsonld = {
   .cols--sec { margin-top: 0; }
   .cols--sec .sec { margin-top: var(--gap); }
   .h3 { font-size: var(--t-body); color: var(--bone); margin-bottom: var(--s4); }
-  .bars { list-style: none; display: grid; gap: var(--s2); margin-top: 0; }
+  .bars { list-style: none; display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s2); margin-top: 0; }
   .cols .bars { margin-top: 0; }
-  .bars li { position: relative; display: flex; justify-content: space-between; gap: var(--s4); padding: .55rem .8rem; font-size: var(--t-body); line-height: 1.3; }
+  .bars li { position: relative; display: flex; justify-content: space-between; gap: var(--s4); min-width: 0; padding: .55rem .8rem; font-size: var(--t-body); line-height: 1.3; }
   .bars li::before { content: ""; position: absolute; inset: 0 auto 0 0; width: var(--w); background: color-mix(in srgb, var(--blue) 17%, var(--bg)); }
   .bars li:first-child::before { background: color-mix(in srgb, var(--lily) 22%, var(--bg)); }
-  .bars__k { position: relative; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .bars__k { position: relative; flex: 0 1 auto; min-width: 0; color: var(--fg); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .bars__v { position: relative; color: var(--fg-2); font-variant-numeric: tabular-nums; }
 
   .cmds { list-style: none; margin-top: 0; display: grid; gap: var(--s2); }
@@ -337,8 +337,8 @@ const jsonld = {
   .cmd__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: var(--s3); font-size: var(--t-small); color: var(--fg-2); }
   .cmd__n { color: var(--blue); font-variant-numeric: tabular-nums; }
   .cmd__count { font-variant-numeric: tabular-nums; }
-  .cmd__one { margin-top: var(--s2); display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); }
-  .cmd__one code, .cmd__long summary code { font: 400 .9375rem/1.55 var(--code); color: var(--bone); overflow-wrap: anywhere; white-space: pre-wrap; font-variant-ligatures: none; }
+  .cmd__one { margin-top: var(--s2); display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); min-width: 0; }
+  .cmd__one code, .cmd__long summary code { min-width: 0; font: 400 .9375rem/1.55 var(--code); color: var(--bone); overflow-wrap: anywhere; white-space: pre-wrap; font-variant-ligatures: none; }
   .cmd__long { margin-top: var(--s2); }
   .cmd__long summary { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: var(--s2) var(--s4); cursor: pointer; list-style: none; }
   .cmd__long summary::-webkit-details-marker { display: none; }
@@ -347,6 +347,7 @@ const jsonld = {
   .cmd__long[open] .cmd__more::before { content: "▾ "; }
   .cmd__long :global(.listing) { margin: var(--s3) 0 0; }
   .cmd__long :global(.code) { max-height: 32rem; white-space: pre-wrap; overflow-wrap: anywhere; font-variant-ligatures: none; }   /* read the whole one-liner, no sideways scroll */
+  .cmd__long :global(.listing .code code) { width: auto; min-width: 0; }
 
   .cols--files { margin-top: 0; }
   .rows { list-style: none; display: grid; gap: var(--s2); }
@@ -373,8 +374,8 @@ const jsonld = {
   .dls__what { font-size: var(--t-small); color: var(--fg-2); }
   .snips { list-style: none; margin-top: var(--s5); display: grid; gap: var(--s3); }
   .snips__k { font-size: var(--t-small); color: var(--fg-2); margin-bottom: var(--s1); }
-  .snip { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); padding: .7rem .9rem; background: var(--bg-1); border-radius: 6px; }
-  .snip code { font: 400 .875rem/1.55 var(--code); color: var(--bone); overflow-wrap: anywhere; font-variant-ligatures: none; }
+  .snip { display: flex; align-items: flex-start; justify-content: space-between; gap: var(--s4); min-width: 0; padding: .7rem .9rem; background: var(--bg-1); border-radius: 6px; }
+  .snip code { min-width: 0; font: 400 .875rem/1.55 var(--code); color: var(--bone); overflow-wrap: anywhere; font-variant-ligatures: none; }
   .snip code::before { content: "$ "; color: var(--faint); }
 
   @media (hover: hover) {
