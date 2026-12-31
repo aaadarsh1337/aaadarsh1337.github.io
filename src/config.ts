@@ -2,8 +2,8 @@
 // SITE CONFIG: the one file to edit for routine updates:
 // bio, skills, CTF results, certificates, links, flagship copy.
 //
-// Writeups and blog posts are NOT here: they come from the ctf-writeups and
-// security-blog repos and are counted automatically. Threat Harbour numbers
+// Writeups and blog posts are NOT here: they come from the writeups and
+// blog repos and are counted automatically. Threat Harbour numbers
 // come from the sensor's metrics.json at build time.
 // =====================================================================
 
@@ -11,13 +11,13 @@ export const site = {
   url: "https://aaadarsh1337.github.io",
   // The last day every page changed together (titles, layout, structured data). The
   // sitemap never reports an older date than this, so search engines re-crawl after it.
-  siteUpdated: "2026-12-22",
+  siteUpdated: "2026-12-31",
   github: {
     user: "aaadarsh1337",
     // Repos never shown in the repository list (the flagship has its own page).
     hiddenRepos: ["aaadarsh1337.github.io", "aaadarsh1337", "threat-harbour"],
     // Shown first, in this order; the rest follow by most recent push.
-    pinnedRepos: ["ctf-writeups", "security-automation-toolkit", "tryhackme-lab-notes", "cybersecurity-achievements"],
+    pinnedRepos: ["writeups", "blog", "security-automation-toolkit", "TryHackMe", "HackTheBox", "DreamHack", "picoCTF", "cybersecurity-achievements"],
   },
 
   profile: {

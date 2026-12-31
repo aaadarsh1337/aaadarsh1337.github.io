@@ -2,7 +2,7 @@
 // and copies writeup/blog images into public/ so they keep their old URLs.
 //
 //   node scripts/sync-content.mjs                 clone/pull from GitHub
-//   WRITEUPS_DIR=../ctf-writeups BLOG_DIR=../security-blog node scripts/sync-content.mjs
+//   WRITEUPS_DIR=../writeups BLOG_DIR=../blog node scripts/sync-content.mjs
 //
 // Every network step is optional: when GitHub or the sensor is unreachable the
 // committed snapshots in src/data/ are used and the build still succeeds.
@@ -72,9 +72,11 @@ async function fetchJson(url, file) {
 }
 
 mkdirSync(src, { recursive: true });
+rmSync(join(src, "ctf-writeups"), { recursive: true, force: true });
+rmSync(join(src, "security-blog"), { recursive: true, force: true });
 console.log("sync-content");
-const writeups = repo("ctf-writeups", "WRITEUPS_DIR");
-const blog = repo("security-blog", "BLOG_DIR");
+const writeups = repo("writeups", "WRITEUPS_DIR");
+const blog = repo("blog", "BLOG_DIR");
 
 console.log(`  images: ${publishImages(writeups, join(root, "public/writeups"))} writeup`);
 

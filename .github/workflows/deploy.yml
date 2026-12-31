@@ -8,7 +8,7 @@ on:
   push:
     branches: [main]
   workflow_dispatch:
-  # Sent by ctf-writeups / security-blog / threat-harbour when they change.
+  # Sent by writeups / blog / threat-harbour when they change.
   # The event names are the ones those repos already send.
   repository_dispatch:
     types: [writeups-updated, blog-updated, threat-harbour-updated, intel-updated]
@@ -100,3 +100,23 @@ jobs:
         with:
           node-version: 22
       - run: node scripts/indexnow.mjs
+
+  # Notify the retro mirror repo when main deploys so retro.aaadarsh1337.xyz stays in sync.
+  trigger-retro:
+    needs: deploy
+    if: success()
+    runs-on: ubuntu-latest
+    steps:
+      - name: Dispatch main-site-updated to aaadarsh1337/retro
+        env:
+          TOKEN: ${{ secrets.REPO_DISPATCH_TOKEN }}
+        run: |
+          if [ -z "$TOKEN" ]; then
+            echo "REPO_DISPATCH_TOKEN secret not configured; skipping retro dispatch."
+            exit 0
+          fi
+          curl -fsS -X POST \
+            -H "Authorization: Bearer $TOKEN" \
+            -H "Accept: application/vnd.github+json" \
+            https://api.github.com/repos/aaadarsh1337/retro/dispatches \
+            -d '{"event_type":"main-site-updated"}'

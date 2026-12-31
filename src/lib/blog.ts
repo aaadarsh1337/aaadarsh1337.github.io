@@ -1,4 +1,4 @@
-// Blog posts from the security-blog repo, one folder per post:
+// Blog posts from the blog repo, one folder per post:
 //
 //   posts/<category>/<post>/notes.md      the post
 //   posts/<category>/<post>/shot.png      its images, beside it
@@ -12,7 +12,7 @@ import { plainTitle } from "./seo";
 import { basename, join, relative } from "node:path";
 import { frontmatter, render, type Rendered } from "./markdown";
 
-const ROOT = join(process.cwd(), "content-src/security-blog/posts");
+const ROOT = join(process.cwd(), "content-src/blog/posts");
 
 /** The file that makes a folder a post. Everything else in the folder is an asset. */
 const ENTRY_FILES = ["notes.md", "NOTES.md", "index.md", "INDEX.md", "README.md", "readme.md", "writeup.md", "WRITEUP.md"];
@@ -55,7 +55,7 @@ let cache: Promise<Post[]> | undefined;
 export const getPosts = () => (cache ??= load());
 
 async function load(): Promise<Post[]> {
-  if (!existsSync(ROOT)) throw new Error("content-src/security-blog/posts missing: run `npm run content` first");
+  if (!existsSync(ROOT)) throw new Error("content-src/blog/posts missing: run `npm run content` first");
   const posts: Post[] = [];
   const urls = new Map<string, string>();
   for (const file of walk(ROOT)) {
@@ -86,7 +86,7 @@ async function load(): Promise<Post[]> {
       summary: typeof data.summary === "string" && data.summary ? data.summary : rendered.excerpt,
       tags: Array.isArray(data.tags) ? data.tags : [],
       featured: data.featured === true,
-      source: `https://github.com/aaadarsh1337/security-blog/blob/main/posts/${rel}`,
+      source: `https://github.com/aaadarsh1337/blog/blob/main/posts/${rel}`,
       body: rendered,
       markdown: body,
     });

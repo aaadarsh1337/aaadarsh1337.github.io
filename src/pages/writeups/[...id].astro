@@ -20,7 +20,7 @@ const specs = [
   { k: "published", v: `<time datetime="${iso(w.date)}">${day(w.date)}</time>` },
   { k: "reading", v: `${readTime(w.body)} min read` },
   ...(w.body.challenge ? [{ k: w.body.challenge.label.toLowerCase(), v: new URL(w.body.challenge.url).host + new URL(w.body.challenge.url).pathname.replace(/\/$/, ""), href: w.body.challenge.url }] : []),
-  { k: "source", v: "ctf-writeups ↗", href: w.source },
+  { k: "source", v: "writeups ↗", href: w.source },
 ];
 // no generated summary: the writeup's own frontmatter `description:` if it has one, else none
 const description = w.description;

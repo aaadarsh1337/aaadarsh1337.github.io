@@ -1,4 +1,4 @@
-// CTF writeups from the ctf-writeups repo (synced into content-src/).
+// CTF writeups from the writeups repo (synced into content-src/).
 //
 // Layout of the source repo:  <platform>/<challenge>/notes.md  (+ any files)
 // Each folder becomes /writeups/<platform>/<challenge>/, the same URL as the
@@ -9,7 +9,7 @@ import { frontmatter, render, type Rendered } from "./markdown";
 import { site } from "../config";
 import difficultyCache from "../data/difficulty-cache.json";
 
-const ROOT = join(process.cwd(), "content-src/ctf-writeups");
+const ROOT = join(process.cwd(), "content-src/writeups");
 const NOTE_FILES = ["notes.md", "NOTES.md", "writeup.md", "WRITEUP.md", "README.md", "readme.md", "solution.md", "SOLUTION.md"];
 const SKIP = new Set([".git", ".github", "node_modules", "__pycache__"]);
 
@@ -156,9 +156,9 @@ let cache: Promise<Writeup[]> | undefined;
 export const getWriteups = () => (cache ??= load());
 
 async function load(): Promise<Writeup[]> {
-  if (!existsSync(ROOT)) throw new Error("content-src/ctf-writeups missing: run `npm run content` first");
+  if (!existsSync(ROOT)) throw new Error("content-src/writeups missing: run `npm run content` first");
   const list: Writeup[] = [];
-  const gh = `https://github.com/${site.github.user}/ctf-writeups`;
+  const gh = `https://github.com/${site.github.user}/writeups`;
 
   for (const dir of walk(ROOT).map((f) => join(f, "..")).filter((d, i, a) => a.indexOf(d) === i)) {
     const rel = relative(ROOT, dir);

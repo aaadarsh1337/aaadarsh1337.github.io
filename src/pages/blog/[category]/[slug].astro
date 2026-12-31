@@ -19,7 +19,7 @@ const specs = [
   { k: "published", v: `<time datetime="${iso(p.date)}">${day(p.date)}</time>` },
   { k: "reading", v: `${readTime(p.body)} min read` },
   ...(p.tags.length ? [{ k: "tags", v: p.tags.map((t) => `<span class="tag">${t}</span>`).join(" ") }] : []),
-  { k: "source", v: "security-blog ↗", href: p.source },
+  { k: "source", v: "blog ↗", href: p.source },
 ];
 const jsonld = {
   "@type": "BlogPosting", headline: p.title, description: p.summary,
